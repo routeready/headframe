@@ -1,0 +1,37 @@
+/* Self-hosted fonts via @fontsource — no external CDN on a tailnet-only app (§16.1, F-10) */
+@import '@fontsource/archivo/800.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-greenstone-900 text-bone font-body antialiased;
+}
+
+/* every numeral in the product: JetBrains Mono, tabular (§16.1) */
+.num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* provenance affordance: dotted underline on sourced numbers (§16.1) */
+.provenance {
+  @apply border-b border-dotted border-assay-gold/70 cursor-help;
+}
+
+/* visible keyboard focus (§16.1 quality floor) */
+:focus-visible {
+  @apply outline outline-2 outline-assay-gold outline-offset-2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
