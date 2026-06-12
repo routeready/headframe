@@ -1,0 +1,7 @@
+ticker,name_guess,exchange_guess,stage,primary_commodity,jurisdiction,position
+NICU,Magna Mining,TSX,producer,nickel,"Sudbury, Ontario",true
+DRY,Dryden Gold,TSXV,explorer,gold,"Dryden, Ontario",true
+WRLG,West Red Lake Gold Mines,TSXV,producer,gold,"Red Lake, Ontario",false
+LFLR,CONFIRM_NAME_WITH_OPERATOR,TSXV,explorer,gold,CONFIRM,false
+SIG,Sitka Gold,TSXV,explorer,gold,"Yukon",false
+ONYX,Onyx Gold,TSXV,explorer,gold,"Timmins, Ontario",false
