@@ -1,0 +1,14 @@
+{
+ "event_type": "financing",
+ "summary": "Magna Mining announces a $25M bought deal financing.",
+ "tickers_mentioned": [
+  "NICU"
+ ],
+ "numbers": [
+  {
+   "label": "gross proceeds",
+   "value": 25000000,
+   "unit": "CAD"
+  }
+ ]
+}

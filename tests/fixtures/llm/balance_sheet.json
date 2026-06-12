@@ -1,0 +1,20 @@
+{
+ "cash_and_equivalents": {
+  "value": 12500000,
+  "confidence": 0.95
+ },
+ "total_debt": {
+  "value": 0,
+  "confidence": 0.9
+ },
+ "shares_basic": {
+  "value": 185000000,
+  "confidence": 0.97
+ },
+ "shares_fd": {
+  "value": 215000000,
+  "confidence": 0.92
+ },
+ "as_of": "2026-03-31",
+ "currency": "CAD"
+}

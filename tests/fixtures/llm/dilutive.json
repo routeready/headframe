@@ -1,0 +1,20 @@
+{
+ "rows": [
+  {
+   "kind": "warrant",
+   "count": 12000000,
+   "strike": 0.6,
+   "strike_currency": "CAD",
+   "expiry": "2027-06-30"
+  },
+  {
+   "kind": "option",
+   "count": 8000000,
+   "strike": 0.45,
+   "strike_currency": "CAD",
+   "expiry": "2029-01-15"
+  }
+ ],
+ "as_of": "2026-03-31",
+ "confidence": 0.9
+}

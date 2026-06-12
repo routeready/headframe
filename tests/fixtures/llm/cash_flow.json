@@ -1,0 +1,14 @@
+{
+ "cfo_quarter": {
+  "value": -1800000,
+  "confidence": 0.9
+ },
+ "cfi_quarter": {
+  "value": -2400000,
+  "confidence": 0.88
+ },
+ "revenue_quarter": null,
+ "period_start": "2026-01-01",
+ "period_end": "2026-03-31",
+ "currency": "CAD"
+}

@@ -1,0 +1,19 @@
+{
+ "event_type": "assay",
+ "summary": "Dryden Gold reports 14.6 g/t gold over 5.2 metres at Gold Rock.",
+ "tickers_mentioned": [
+  "DRY"
+ ],
+ "numbers": [
+  {
+   "label": "grade",
+   "value": 14.6,
+   "unit": "g/t"
+  },
+  {
+   "label": "interval",
+   "value": 5.2,
+   "unit": "m"
+  }
+ ]
+}

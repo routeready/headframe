@@ -1,0 +1,35 @@
+{
+ "aisc_reported": {
+  "value": 1450,
+  "confidence": 0.93
+ },
+ "cash_cost_reported": {
+  "value": 1050,
+  "confidence": 0.9
+ },
+ "production_reported": {
+  "value": 22000,
+  "confidence": 0.95
+ },
+ "period_start": "2026-01-01",
+ "period_end": "2026-03-31",
+ "aisc_guidance_low": {
+  "value": 1300,
+  "confidence": 0.9
+ },
+ "aisc_guidance_high": {
+  "value": 1400,
+  "confidence": 0.9
+ },
+ "production_guidance_low": {
+  "value": 90000,
+  "confidence": 0.9
+ },
+ "production_guidance_high": {
+  "value": 100000,
+  "confidence": 0.9
+ },
+ "guidance_fiscal_year": 2026,
+ "currency": "USD",
+ "unit": "oz"
+}

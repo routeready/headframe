@@ -1,0 +1,24 @@
+{
+ "rows": [
+  {
+   "project": "Gold Rock",
+   "category": "mi",
+   "metal": "gold",
+   "quantity": 1200000,
+   "unit": "oz",
+   "grade": 2.1,
+   "grade_unit": "g/t"
+  },
+  {
+   "project": "Gold Rock",
+   "category": "inferred",
+   "metal": "gold",
+   "quantity": 450000,
+   "unit": "oz",
+   "grade": 1.8,
+   "grade_unit": "g/t"
+  }
+ ],
+ "effective_date": "2026-02-15",
+ "confidence": 0.85
+}
