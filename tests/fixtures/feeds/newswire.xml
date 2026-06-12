@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Fixture Newswire</title>
+    <link>https://example.com/feed</link>
+    <description>Recorded newswire fixture for offline tests</description>
+    <item>
+      <title>Dryden Gold Intersects 14.6 g/t Au Over 5.2m at Gold Rock</title>
+      <link>https://example.com/news/dryden-assay</link>
+      <description>Dryden Gold Corp. announces assay results from its Gold Rock target, including 14.6 g/t gold over 5.2 metres.</description>
+      <pubDate>Wed, 10 Jun 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Magna Mining Announces $25 Million Bought Deal Financing</title>
+      <link>https://example.com/news/magna-financing</link>
+      <description>Magna Mining Inc. has entered into an agreement for a bought deal private placement of $25,000,000.</description>
+      <pubDate>Tue, 09 Jun 2026 13:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Unrelated Tech Company Launches App</title>
+      <link>https://example.com/news/unrelated</link>
+      <description>A software company released a new mobile application today.</description>
+      <pubDate>Tue, 09 Jun 2026 09:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
