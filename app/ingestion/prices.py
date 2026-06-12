@@ -75,6 +75,55 @@ def upsert_fx(session: Session, pair: str, day: date, rate) -> None:
         session.flush()
 
 
+def pull_daily_prices(
+    session: Session, provider: PriceProvider, lookback_days: int = 7
+) -> dict[uuid.UUID, list[Bar]]:
+    """Daily EOD pull for all active companies. Returns new bars per company so
+    the caller can enqueue TW-5/6 evaluations (§13.3, §14).
+
+    A failed pull for one company logs prices.fetch_failed and the previous
+    close stays current — the §11.2 staleness flag covers prolonged gaps.
+    """
+    end = date.today()
+    start = end - timedelta(days=lookback_days)
+    new_bars: dict[uuid.UUID, list[Bar]] = {}
+    companies = session.scalars(select(Company).where(Company.is_active.is_(True))).all()
+    for company in companies:
+        try:
+            bars = provider.eod(company.yf_symbol, start, end)
+        except Exception:  # noqa: BLE001
+            logger.warning("prices.fetch_failed symbol=%s", company.yf_symbol)
+            continue
+        existing = set(
+            session.scalars(
+                select(PriceEOD.date).where(
+                    PriceEOD.company_id == company.id,
+                    PriceEOD.date >= start,
+                )
+            )
+        )
+        fresh = [b for b in bars if b.date not in existing]
+        upsert_bars(session, company.id, fresh)
+        if fresh:
+            new_bars[company.id] = fresh
+    return new_bars
+
+
+def pull_fx(session: Session, provider: PriceProvider, pair_symbol: str = "USDCAD=X") -> int:
+    """Daily USD/CAD close from the active provider into fx_rates (§9.1)."""
+    end = date.today()
+    bars = provider.eod(pair_symbol, end - timedelta(days=7), end)
+    written = 0
+    for b in bars:
+        before = session.scalars(
+            select(FxRate).where(FxRate.pair == "USDCAD", FxRate.date == b.date)
+        ).first()
+        if before is None:
+            upsert_fx(session, "USDCAD", b.date, b.close)
+            written += 1
+    return written
+
+
 def fx_rate_on(session: Session, day: date, pair: str = "USDCAD"):
     """FX close of `day`; if missing (weekend/holiday), most recent prior close (§9.1)."""
     row = session.scalars(
