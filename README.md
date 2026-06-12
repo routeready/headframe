@@ -38,3 +38,16 @@ createdb headframe
 gunzip -c data/backups/headframe-YYYYMMDD.sql.gz | psql headframe
 # point data/docs at your copy of the docs tree
 ```
+
+## Deployment (§22 — Mac Mini)
+
+```sh
+.venv/bin/python scripts/install_launchd.py   # generates the two LaunchAgents
+launchctl load ~/Library/LaunchAgents/com.routeready.headframe.api.plist
+launchctl load ~/Library/LaunchAgents/com.routeready.headframe.worker.plist
+```
+
+`BIND_HOST` should be the Mac Mini's Tailscale IPv4 (`tailscale ip -4`); the
+tailnet is the perimeter — no public exposure, no auth. Nothing macOS-specific
+exists outside `scripts/install_launchd.py`; a Linux VPS runs the same two
+processes under systemd.
