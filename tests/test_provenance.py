@@ -42,6 +42,13 @@ def test_normalize_token():
     assert normalize_token("$12,500,000") == Decimal("12500000")
     assert normalize_token("10.5%") == Decimal("10.5")
     assert normalize_token("$") is None
+    assert normalize_token("1.2.3") is None  # unparseable → ignored
+
+
+def test_allowed_set_skips_unparseable_values():
+    sheet = {"facts": [{"value": "n/a"}, {"value": 5}], "metrics": {}}
+    allowed_set = build_allowed_set(sheet)
+    assert Decimal("5") in allowed_set
 
 
 def test_golden_prose_passes():
