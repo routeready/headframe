@@ -1,0 +1,21 @@
+# Postgres only. pgvector/pgvector:pg16 is the official postgres:16 image with the
+# pgvector extension available; v1 creates the extension but adds no vector columns (§3, §25).
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: headframe
+      POSTGRES_PASSWORD: headframe
+      POSTGRES_DB: headframe
+    ports:
+      - "5433:5432"   # 5432 may be in use on this machine (§6)
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U headframe"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

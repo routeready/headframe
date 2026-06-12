@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/
+.coverage
+htmlcov/
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+seeds/SEED_REPORT.md
